@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 const connectDB = require('./db');
 
 // Import Models
@@ -21,6 +22,9 @@ connectDB();
 
 app.use(cors());
 app.use(express.json());
+
+// Serve static files from frontend dist folder
+app.use(express.static(path.join(__dirname, '../frontend/dist')));
 
 // Root endpoint
 app.get('/', (req, res) => {
@@ -419,6 +423,11 @@ app.post('/api/auth/login', async (req, res) => {
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
+});
+
+// Serve frontend - this must be LAST so API routes are matched first
+app.get("*", (req, res) => {
+    res.sendFile(path.join(__dirname, '../frontend/dist/index.html'));
 });
 
 app.listen(PORT, () => {
