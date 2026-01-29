@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { User, Level, Attempt, AttendanceSession, AttendanceRecord, Announcement, StudyMaterial, Notification, ActivityLog, SystemSettings } from '../types';
 
-const API_URL = 'https://cap-2uxi.onrender.com/';
+const API_URL = 'https://cap-2uxi.onrender.com/api';
 
 const api = axios.create({
     baseURL: API_URL,
